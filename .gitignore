@@ -1,0 +1,22 @@
+# .metadata
+# *.project
+# *.S
+# *.cproject
+# *.elf
+# *.launch
+# Makefile
+# .settings
+# *.common
+# *.ld
+.metadata
+.project
+common/*
+cup_timer/*
+kernel_lib/*
+!*.c
+!*.h
+!*.cfg
+!Makefile
+cfg1_out.c
+kernel_cfg.c
+kernel_cfg.h

@@ -82,7 +82,7 @@ DBGENV :=
 #  カーネルライブラリ（libkernel.a）のディレクトリ名
 #  （カーネルライブラリもmake対象にする時は，空に定義する）
 #
-KERNEL_LIB = ../kernel_lib
+KERNEL_LIB = 
 
 #
 #  カーネルを関数単位でコンパイルするかどうかの定義
@@ -98,7 +98,7 @@ ENABLE_TRACE =
 #  ユーティリティプログラムの名称
 #
 PERL = /usr/bin/perl
-CFG = true
+CFG = "$(SRCDIR)/cfg/cfg/cfg"
 
 #
 #  オブジェクトファイル名の定義
@@ -153,9 +153,9 @@ CFLAGS = $(COPTS) $(CDEFS) $(INCLUDES)
 #
 #  アプリケーションプログラムに関する定義
 #
-APPLNAME = cup_timer
-APPLDIR = ../device
-APPL_CFG = asp_prog.cfg
+APPLNAME = sample1
+APPLDIR = 
+APPL_CFG = $(APPLNAME).cfg
 
 APPL_DIR = $(APPLDIR) $(SRCDIR)/library
 APPL_ASMOBJS =
@@ -165,7 +165,7 @@ ifdef USE_CXX
 else
   APPL_COBJS = $(APPLNAME).o 
 endif
-APPL_COBJS := $(APPL_COBJS) log_output.o vasyslog.o t_perror.o strerror.o device.o
+APPL_COBJS := $(APPL_COBJS) log_output.o vasyslog.o t_perror.o strerror.o
 APPL_CFLAGS =
 APPL_LIBS =
 ifdef APPLDIR
@@ -436,9 +436,8 @@ ifeq ($(TOOL),gcc)
 #
 #  Windowsの場合はフルパスにする
 #
-ifeq ($(UNAME),Windows)
-  GCC_TARGET_PREFIX = arm-atollic-eabi-
-endif
+# ifeq ($(UNAME),Windows)
+  GCC_TARGET_PREFIX = arm-none-eabi-
   CC = $(GCC_TARGET_PREFIX)gcc
   CXX = $(GCC_TARGET_PREFIX)g++
   AS = $(GCC_TARGET_PREFIX)as
@@ -448,6 +447,7 @@ endif
   RANLIB = $(GCC_TARGET_PREFIX)ranlib
   OBJCOPY = $(GCC_TARGET_PREFIX)objcopy
   OBJDUMP = $(GCC_TARGET_PREFIX)objdump
+# endif
 endif
 
 ifdef USE_CXX
