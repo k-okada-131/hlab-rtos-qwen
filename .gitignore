@@ -20,3 +20,4 @@ kernel_lib/*
 cfg1_out.c
 kernel_cfg.c
 kernel_cfg.h
+offset.h
